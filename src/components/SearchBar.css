@@ -1,0 +1,33 @@
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 20px;
+  background: var(--surface-card);
+  border: 2px solid var(--border);
+  border-radius: 26px;
+  transition: var(--transition-focus);
+  max-width: 560px;
+}
+.searchbar.is-focused {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 2px var(--focus-overlay);
+}
+.searchbar-icon {
+  font-size: 22px;
+  color: var(--text-secondary);
+}
+.searchbar-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+.searchbar-input::placeholder {
+  color: var(--text-hint);
+}
+.searchbar-input:focus {
+  outline: none;
+}

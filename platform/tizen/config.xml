@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuración de la app web para Samsung Tizen TV.
+  IMPORTANTE: reemplazá el package id (10 caracteres) por el que te asigna tu
+  certificado de Samsung al firmar el paquete .wgt.
+-->
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://connectworld.com/app"
+        version="1.0.0"
+        viewmodes="maximized">
+  <tizen:application id="ConnctWrld.ConnectWorld"
+                     package="ConnctWrld"
+                     required_version="6.0"/>
+  <tizen:profile name="tv"/>
+
+  <name>Connect World</name>
+  <description>Reproductor multimedia para servicios compatibles con Xtream Codes. El usuario ingresa la URL de su proveedor, usuario y contraseña.</description>
+  <author href="http://connectworld.com" email="soporte@connectworld.com">Connect World</author>
+
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+
+  <!-- Pantalla completa, horizontal. -->
+  <tizen:setting screen-orientation="landscape"
+                 context-menu="disable"
+                 background-support="disable"
+                 encryption="disable"
+                 hwkey-event="enable"/>
+
+  <!-- Permisos. -->
+  <access origin="*" subdomains="true"/>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+
+  <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+</widget>

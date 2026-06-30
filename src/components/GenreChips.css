@@ -1,0 +1,37 @@
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* padding vertical para que el glow de foco no se recorte; scroll-padding para
+     que el chip enfocado no quede pegado al borde al navegar con el D-pad. */
+  padding: 10px 4px 14px;
+  scroll-padding-inline: 60px;
+  /* Desvanecido en el borde derecho: en vez de un corte duro, indica que hay más
+     géneros al desplazarse (carrusel). */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 80px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 80px), transparent 100%);
+}
+
+.chip {
+  flex: 0 0 auto;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 16px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: var(--transition-focus), background 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+.chip.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.chip.is-focused {
+  border-color: #fff;
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--focus-overlay);
+}

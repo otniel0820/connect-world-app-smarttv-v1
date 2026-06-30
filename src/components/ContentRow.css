@@ -1,0 +1,19 @@
+.content-row {
+  margin-bottom: 28px;
+}
+
+.content-row-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.content-row-scroller {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 4px 12px;
+  scroll-behavior: smooth;
+}

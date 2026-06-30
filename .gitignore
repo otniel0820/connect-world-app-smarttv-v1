@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-tv
+*.wgt
+*.ipk
+.DS_Store
+*.log
+.tizen-cli-*
+
+# Claude Code
+.claude/

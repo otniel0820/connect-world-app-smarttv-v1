@@ -1,0 +1,15 @@
+{
+  "id": "com.connectworld.app",
+  "version": "1.0.0",
+  "vendor": "Connect World",
+  "type": "web",
+  "main": "index.html",
+  "title": "Connect World",
+  "icon": "icon.png",
+  "largeIcon": "icon.png",
+  "iconColor": "#7C3AED",
+  "bgColor": "#0F1117",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": true,
+  "supportTouchMode": "none"
+}

@@ -1,0 +1,19 @@
+.search-screen {
+  padding-top: 16px;
+}
+.search-top {
+  margin-bottom: 20px;
+}
+.search-hint {
+  padding: 40px 4px;
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+.search-section {
+  margin-bottom: 16px;
+}
+.search-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}

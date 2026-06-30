@@ -1,0 +1,43 @@
+.focus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  border: 2px solid transparent;
+  transition: var(--transition-focus);
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.focus-btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+.focus-btn--secondary {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.focus-btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.focus-btn.is-focused {
+  transform: scale(var(--focus-scale));
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3), 0 8px 24px var(--primary-overlay);
+  color: #fff;
+}
+.focus-btn--primary.is-focused {
+  background: var(--primary-light);
+}
+
+.focus-btn.is-disabled {
+  opacity: 0.45;
+}

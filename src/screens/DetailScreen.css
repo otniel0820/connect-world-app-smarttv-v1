@@ -1,0 +1,119 @@
+.detail {
+  position: relative;
+}
+
+.detail-back {
+  position: absolute;
+  top: 28px;
+  left: 48px;
+  z-index: 3;
+}
+
+.detail-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 560px;
+  z-index: 0;
+}
+.detail-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 5%, rgba(15, 17, 23, 0.4) 60%, transparent),
+    linear-gradient(to right, rgba(15, 17, 23, 0.85) 25%, transparent 75%);
+}
+
+.detail-info {
+  position: relative;
+  z-index: 1;
+  padding: 220px 48px 48px;
+  max-width: 1100px;
+}
+
+.detail-title {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.detail-meta {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.detail-overview {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.detail-actions,
+.season-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.detail-missing {
+  padding: 40px 0;
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.episode {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--surface-card);
+  border: 2px solid transparent;
+  transition: var(--transition-focus);
+}
+.episode.is-focused {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 2px var(--focus-overlay);
+  transform: scale(1.01);
+}
+.episode-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-light);
+  min-width: 36px;
+  text-align: center;
+}
+.episode-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+.episode-sub {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.episode-dur {
+  color: var(--primary-light);
+  white-space: nowrap;
+}
+.episode-plot {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

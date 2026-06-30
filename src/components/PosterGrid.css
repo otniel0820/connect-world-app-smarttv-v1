@@ -1,0 +1,34 @@
+.poster-grid {
+  display: grid;
+  gap: 20px 16px;
+  padding: 12px 4px 24px;
+}
+.poster-grid--poster {
+  grid-template-columns: repeat(7, 1fr);
+}
+.poster-grid--channel {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.poster-grid .card {
+  width: 100%;
+  /* Evita el "blowout" de CSS grid: sin esto, la columna 1fr se estira al ancho
+     natural de la imagen (min-width: auto por defecto). */
+  min-width: 0;
+}
+.poster-grid .card-thumb {
+  width: 100%;
+}
+
+.grid-empty {
+  padding: 60px 4px;
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.grid-more {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}

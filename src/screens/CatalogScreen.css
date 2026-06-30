@@ -1,0 +1,22 @@
+.catalog {
+  padding-top: 16px;
+}
+
+.catalog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.catalog-title {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.catalog-error {
+  padding: 80px 4px;
+  font-size: 20px;
+  color: var(--error);
+}

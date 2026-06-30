@@ -1,0 +1,72 @@
+.card {
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: var(--transition-focus);
+  transform-origin: center;
+}
+
+.card--poster {
+  width: 160px;
+}
+.card--channel {
+  width: 200px;
+}
+
+.card-thumb {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 2px solid transparent;
+}
+.card--poster .card-thumb {
+  aspect-ratio: 2 / 3;
+}
+.card--channel .card-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card--channel .card-thumb img {
+  object-fit: contain;
+  padding: 12px;
+}
+
+.card-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: var(--surface-variant);
+}
+
+.card-title {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card.is-focused {
+  transform: scale(var(--focus-scale));
+  z-index: 2;
+}
+.card.is-focused .card-thumb {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 2px var(--focus-overlay), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.card.is-focused .card-title {
+  color: #fff;
+}

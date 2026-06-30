@@ -1,0 +1,23 @@
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid transparent;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  transition: var(--transition-focus);
+}
+.back-btn.is-focused {
+  background: var(--primary);
+  border-color: #fff;
+  transform: scale(1.06);
+}
+.back-btn-arrow {
+  font-size: 26px;
+  line-height: 1;
+  margin-top: -2px;
+}

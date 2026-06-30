@@ -1,0 +1,44 @@
+.field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.field-label {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 16px;
+  height: 56px;
+  transition: var(--transition-focus);
+}
+
+.field.is-focused {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 2px var(--focus-overlay);
+}
+
+.field-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 18px;
+  height: 100%;
+}
+.field-input::placeholder {
+  color: var(--text-hint);
+}
+.field-input:focus {
+  outline: none;
+}

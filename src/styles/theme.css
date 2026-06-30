@@ -1,0 +1,43 @@
+/* Paleta portada 1:1 desde lib/core/theme/app_colors.dart (Netflix-style oscuro). */
+:root {
+  /* Background */
+  --bg: #0f1117;
+  --surface: #151827;
+  --surface-variant: #1a1d2e;
+  --surface-card: #1e2235;
+
+  /* Brand — violeta */
+  --primary: #7c3aed;
+  --primary-light: #8b5cf6;
+  --primary-dark: #6d28d9;
+  --primary-overlay: rgba(124, 58, 237, 0.2);
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-hint: #6b7280;
+
+  /* Border / focus */
+  --border: #2d3148;
+  --focus-border: #8b5cf6;
+  --focus-overlay: rgba(139, 92, 246, 0.2);
+
+  /* Status */
+  --error: #ef4444;
+  --success: #10b981;
+
+  /* Gradientes */
+  --banner-gradient: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(15, 17, 23, 0.8) 75%,
+    #0f1117 100%
+  );
+  --card-gradient: linear-gradient(to bottom, transparent, rgba(15, 17, 23, 0.87));
+  --background-gradient: linear-gradient(135deg, #0f1117, #151827);
+
+  /* Escala TV (diseño base 1920x1080). rem-friendly. */
+  --radius: 8px;
+  --focus-scale: 1.08;
+  --transition-focus: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}

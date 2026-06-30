@@ -1,0 +1,70 @@
+.login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 520px;
+  max-width: 90%;
+  background: rgba(21, 24, 39, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-logo {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 32px;
+  margin: 0 auto 4px;
+}
+
+.login-title {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+}
+.login-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-pass-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.login-pass-row .field-wrap {
+  flex: 1;
+}
+.login-eye {
+  height: 56px;
+  font-size: 16px;
+  padding: 0 18px;
+}
+
+.login-error {
+  color: var(--error);
+  font-size: 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+
+.login-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+.login-actions .focus-btn {
+  flex: 1;
+}
