@@ -6,8 +6,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
   margin-bottom: 12px;
+}
+.catalog-header > * + * {
+  margin-left: 24px;
 }
 
 .catalog-title {

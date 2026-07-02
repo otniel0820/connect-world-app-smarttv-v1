@@ -8,11 +8,9 @@ import { App } from '@/App';
 import '@/styles/theme.css';
 import '@/styles/global.css';
 
-// Navegación espacial por D-pad (flechas + Enter).
 initSpatial({
   debug: false,
   visualDebug: false,
-  // En TV solo hay teclado/D-pad; desactivamos foco por puntero salvo en webOS Magic Remote.
   shouldFocusDOMNode: true,
 });
 
@@ -28,8 +26,6 @@ const queryClient = new QueryClient({
   },
 });
 
-// HashRouter: las apps de TV se sirven desde file:// — el routing por hash evita
-// problemas de rutas absolutas en Tizen/webOS.
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>

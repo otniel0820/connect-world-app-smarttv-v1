@@ -6,7 +6,6 @@ interface Props {
   focusKey?: string;
 }
 
-// Botón Atrás visible (además del botón Back del control remoto).
 export function BackButton({ onBack, focusKey }: Props) {
   const { ref, focused } = useFocusable({
     focusKey,

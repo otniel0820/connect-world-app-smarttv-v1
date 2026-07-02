@@ -4,10 +4,12 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 40px;
   height: 84px;
   padding: 0 48px;
   background: linear-gradient(to bottom, rgba(15, 17, 23, 0.95), rgba(15, 17, 23, 0.6) 70%, transparent);
+}
+.navbar > * + * {
+  margin-left: 40px;
 }
 
 .navbar-logo {
@@ -20,7 +22,9 @@
 .navbar-tabs {
   display: flex;
   align-items: center;
-  gap: 8px;
+}
+.navbar-tabs > * + * {
+  margin-left: 8px;
 }
 
 .nav-item {
@@ -50,5 +54,9 @@
 
 .nav-item.is-focused {
   color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--primary);
+  box-shadow: 0 0 0 2px var(--focus-overlay);
+}
+.nav-item.is-active.is-focused::after {
+  display: none;
 }

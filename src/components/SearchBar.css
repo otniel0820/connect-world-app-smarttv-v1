@@ -1,7 +1,6 @@
 .searchbar {
   display: flex;
   align-items: center;
-  gap: 12px;
   height: 52px;
   padding: 0 20px;
   background: var(--surface-card);
@@ -13,6 +12,9 @@
 .searchbar.is-focused {
   border-color: var(--focus-border);
   box-shadow: 0 0 0 2px var(--focus-overlay);
+}
+.searchbar > * + * {
+  margin-left: 12px;
 }
 .searchbar-icon {
   font-size: 22px;

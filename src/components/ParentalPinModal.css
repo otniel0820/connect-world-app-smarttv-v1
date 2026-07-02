@@ -17,7 +17,9 @@
   padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+}
+.modal > * + * {
+  margin-top: 16px;
 }
 
 .modal-title {
@@ -26,10 +28,18 @@
   text-align: center;
 }
 
+.modal-text {
+  font-size: 18px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 .modal-actions {
   display: flex;
-  gap: 12px;
   margin-top: 8px;
+}
+.modal-actions > * + * {
+  margin-left: 12px;
 }
 .modal-actions .focus-btn {
   flex: 1;

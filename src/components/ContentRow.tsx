@@ -11,14 +11,19 @@ interface Props {
   onItemFocus?: (item: ContentItem) => void;
 }
 
-export function ContentRow({ title, items, rowKey, variant = 'poster', onItemFocus }: Props) {
+export function ContentRow(props: Props) {
+  if (props.items.length === 0) return null;
+  return <ContentRowInner {...props} />;
+}
+
+function ContentRowInner({ title, items, rowKey, variant = 'poster', onItemFocus }: Props) {
   const { ref, focusKey } = useFocusable({
     focusKey: rowKey,
     trackChildren: true,
     saveLastFocusedChild: true,
+    isFocusBoundary: true,
+    focusBoundaryDirections: ['left', 'right'],
   });
-
-  if (items.length === 0) return null;
 
   return (
     <FocusContext.Provider value={focusKey}>

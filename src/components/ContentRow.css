@@ -11,9 +11,12 @@
 
 .content-row-scroller {
   display: flex;
-  gap: 16px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 8px 4px 12px;
+  padding: 16px 48px 24px;
+  margin: -8px -48px -12px;
   scroll-behavior: smooth;
+}
+.content-row-scroller > * + * {
+  margin-left: 16px;
 }

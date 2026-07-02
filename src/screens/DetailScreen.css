@@ -57,9 +57,12 @@
 .detail-actions,
 .season-row {
   display: flex;
-  gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 24px;
+}
+.detail-actions > * ,
+.season-row > * {
+  margin: 0 14px 14px 0;
 }
 
 .detail-missing {
@@ -71,13 +74,14 @@
 .episode-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+}
+.episode-list > * + * {
+  margin-top: 10px;
 }
 
 .episode {
   display: flex;
   align-items: center;
-  gap: 18px;
   padding: 14px 18px;
   border-radius: var(--radius);
   background: var(--surface-card);
@@ -88,6 +92,9 @@
   border-color: var(--focus-border);
   box-shadow: 0 0 0 2px var(--focus-overlay);
   transform: scale(1.01);
+}
+.episode > * + * {
+  margin-left: 18px;
 }
 .episode-num {
   font-size: 24px;
@@ -102,10 +109,12 @@
 }
 .episode-sub {
   display: flex;
-  gap: 12px;
   margin-top: 4px;
   font-size: 15px;
   color: var(--text-secondary);
+}
+.episode-sub > * + * {
+  margin-left: 12px;
 }
 .episode-dur {
   color: var(--primary-light);

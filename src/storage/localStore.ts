@@ -1,6 +1,3 @@
-// Almacenamiento local — portado desde lib/core/storage/local_storage.dart.
-// Usa window.localStorage (síncrono y persistente en el runtime del TV).
-// Mismas keys conceptuales que las Hive boxes de la app Flutter.
 
 const StorageKeys = {
   xtreamUrl: 'xtream_url',
@@ -29,11 +26,9 @@ function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* quota / modo privado: ignorar */
   }
 }
 
-// ── Credenciales Xtream ──────────────────────────────────────────────────────
 export function getXtreamUrl(): string | null {
   return localStorage.getItem(StorageKeys.xtreamUrl);
 }
@@ -55,7 +50,6 @@ export function isAuthenticated(): boolean {
   );
 }
 
-// ── Perfil ───────────────────────────────────────────────────────────────────
 export function getUsername(): string | null {
   return localStorage.getItem(StorageKeys.username);
 }
@@ -83,7 +77,6 @@ export function isSubscriptionExpired(): boolean {
   return Date.now() > d.getTime();
 }
 
-// ── Control parental (PIN local) ──────────────────────────────────────────────
 export function getHideAdultContent(): boolean {
   return localStorage.getItem(StorageKeys.hideAdultContent) === 'true';
 }
@@ -103,7 +96,6 @@ export function verifyParentalPin(pin: string): boolean {
   return getParentalPin() === pin;
 }
 
-// ── Favoritos ─────────────────────────────────────────────────────────────────
 export function getFavoriteIds(): string[] {
   return readJson<string[]>(StorageKeys.favorites, []);
 }
@@ -118,7 +110,6 @@ export function isFavorite(id: string): boolean {
   return getFavoriteIds().includes(id);
 }
 
-// ── Continue watching: { id: [positionMs, durationMs] } ─────────────────────────
 type CwMap = Record<string, [number, number]>;
 
 export function getContinueWatchingMap(): CwMap {
@@ -137,7 +128,6 @@ export function getContinueWatchingIds(): string[] {
   return Object.keys(getContinueWatchingMap());
 }
 
-// ── Progreso de series: { seriesId: {season, episodeId} } ───────────────────────
 const SERIES_PROGRESS_KEY = 'series_progress';
 type SeriesProgress = Record<string, { season: number; episodeId: string }>;
 
@@ -151,7 +141,6 @@ export function getSeriesLastEpisode(seriesId: string): { season: number; episod
   return m[seriesId] ?? null;
 }
 
-// ── Limpiar todo (logout) ───────────────────────────────────────────────────────
 export function clearAll(): void {
   Object.values(StorageKeys).forEach((k) => localStorage.removeItem(k));
   localStorage.removeItem(SERIES_PROGRESS_KEY);

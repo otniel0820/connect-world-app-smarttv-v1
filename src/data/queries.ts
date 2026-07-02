@@ -1,6 +1,3 @@
-// Capa de datos sobre TanStack Query. Equivale a los raw providers de Riverpod:
-// rawLiveStreamsProvider / rawMoviesProvider / rawSeriesProvider.
-// Se invalidan automáticamente al cambiar `catalogVersion` (login/logout).
 import { useQuery } from '@tanstack/react-query';
 import {
   getLiveStreams,
@@ -54,7 +51,6 @@ export function useSeriesEpisodes(seriesId: string | undefined) {
   });
 }
 
-// ── Mapeo a ContentItem (para tarjetas/filas/grids) ─────────────────────────────
 export function movieToItem(m: Movie): ContentItem {
   return {
     id: m.id,
@@ -85,7 +81,6 @@ export function channelToItem(c: Channel): ContentItem {
   };
 }
 
-// ── Derivados: géneros y grupos ─────────────────────────────────────────────────
 export function genreCounts(items: { genre?: string }[]): Map<string, number> {
   const map = new Map<string, number>();
   for (const it of items) {

@@ -2,6 +2,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background-image: linear-gradient(rgba(8, 9, 15, 0.55), rgba(8, 9, 15, 0.8)),
+    url('../assets/login_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .login-card {
@@ -13,7 +18,9 @@
   padding: 40px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+}
+.login-card > * + * {
+  margin-top: 18px;
 }
 
 .login-logo {
@@ -40,7 +47,9 @@
 .login-pass-row {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+}
+.login-pass-row > * + * {
+  margin-left: 12px;
 }
 .login-pass-row .field-wrap {
   flex: 1;
@@ -62,8 +71,10 @@
 
 .login-actions {
   display: flex;
-  gap: 14px;
   margin-top: 8px;
+}
+.login-actions > * + * {
+  margin-left: 14px;
 }
 .login-actions .focus-btn {
   flex: 1;

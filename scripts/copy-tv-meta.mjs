@@ -1,5 +1,3 @@
-// Copia los metadatos de plataforma a dist/ tras `vite build`, para poder
-// empaquetar el mismo dist/ como .wgt (Tizen) y .ipk (webOS).
 import { existsSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -24,7 +22,6 @@ function copy(from, to) {
 copy(join(root, 'platform', 'tizen', 'config.xml'), 'config.xml');
 copy(join(root, 'platform', 'webos', 'appinfo.json'), 'appinfo.json');
 
-// Icono compartido (debés colocar un PNG 512x512 en platform/icon.png).
 const icon = join(root, 'platform', 'icon.png');
 if (existsSync(icon)) {
   copy(icon, 'icon.png');

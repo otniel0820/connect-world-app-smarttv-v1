@@ -6,6 +6,7 @@ import { HOME_ROW_LIMIT } from '@/api/xtreamApi';
 import { ContentRow } from '@/components/ContentRow';
 import { FeaturedBanner } from '@/components/FeaturedBanner';
 import { Spinner } from '@/components/Spinner';
+import { ScreenFocusBoundary } from '@/components/ScreenFocusBoundary';
 import './HomeScreen.css';
 
 export function HomeScreen() {
@@ -33,7 +34,6 @@ export function HomeScreen() {
   const loading = movies.isLoading && series.isLoading && channels.isLoading;
   const featured = movies.data?.[0];
 
-  // Foco inicial: primera tarjeta de la primera fila disponible.
   const firstRowKey = cwItems.length
     ? 'ROW_CW'
     : movieItems.length
@@ -51,7 +51,11 @@ export function HomeScreen() {
   if (loading) return <Spinner />;
 
   return (
-    <div className="home">
+    <ScreenFocusBoundary
+      focusKey="HOME_SCREEN"
+      className="home"
+      directions={['left', 'right', 'down']}
+    >
       <FeaturedBanner movie={featured} />
       {cwItems.length > 0 && (
         <ContentRow title="Continuar viendo" items={cwItems} rowKey="ROW_CW" />
@@ -59,6 +63,6 @@ export function HomeScreen() {
       <ContentRow title="Películas HD · 4K" items={movieItems} rowKey="ROW_MOVIES" />
       <ContentRow title="Series HD · 4K" items={seriesItems} rowKey="ROW_SERIES" />
       <ContentRow title="En vivo" items={channelItems} rowKey="ROW_LIVE" variant="channel" />
-    </div>
+    </ScreenFocusBoundary>
   );
 }

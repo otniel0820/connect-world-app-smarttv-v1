@@ -11,25 +11,31 @@ interface Props {
   hasMore?: boolean;
   onLoadMore?: () => void;
   emptyLabel?: string;
+  onItemFocus?: (id: string) => void;
 }
 
-export function PosterGrid({
+export function PosterGrid(props: Props) {
+  if (props.items.length === 0) {
+    return <div className="grid-empty">{props.emptyLabel ?? 'No hay resultados.'}</div>;
+  }
+  return <PosterGridInner {...props} />;
+}
+
+function PosterGridInner({
   items,
   groupKey,
   variant = 'poster',
   hasMore,
   onLoadMore,
-  emptyLabel = 'No hay resultados.',
+  onItemFocus,
 }: Props) {
   const { ref, focusKey } = useFocusable({
     focusKey: groupKey,
     trackChildren: true,
     saveLastFocusedChild: true,
+    isFocusBoundary: true,
+    focusBoundaryDirections: ['left', 'right', 'down'],
   });
-
-  if (items.length === 0) {
-    return <div className="grid-empty">{emptyLabel}</div>;
-  }
 
   return (
     <FocusContext.Provider value={focusKey}>
@@ -40,6 +46,7 @@ export function PosterGrid({
             item={item}
             variant={variant}
             focusKey={`${groupKey}_${item.id}`}
+            onFocus={onItemFocus ? (it) => onItemFocus(it.id) : undefined}
           />
         ))}
         {hasMore && onLoadMore && (

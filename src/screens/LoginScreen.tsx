@@ -19,7 +19,11 @@ export function LoginScreen() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const { ref, focusKey } = useFocusable({ trackChildren: true, focusKey: 'LOGIN' });
+  const { ref, focusKey } = useFocusable({
+    trackChildren: true,
+    focusKey: 'LOGIN',
+    isFocusBoundary: true,
+  });
 
   async function handleLogin() {
     setError(null);

@@ -9,7 +9,7 @@ type Mode = 'create' | 'verify';
 
 interface Props {
   mode: Mode;
-  expectedPin?: string; // requerido en modo verify
+  expectedPin?: string;
   onSuccess: (pin: string) => void;
   onCancel: () => void;
 }
@@ -18,7 +18,11 @@ export function ParentalPinModal({ mode, expectedPin, onSuccess, onCancel }: Pro
   const [pin, setPin] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const { ref, focusKey, focusSelf } = useFocusable({ trackChildren: true, saveLastFocusedChild: true });
+  const { ref, focusKey, focusSelf } = useFocusable({
+    trackChildren: true,
+    saveLastFocusedChild: true,
+    isFocusBoundary: true,
+  });
 
   useEffect(() => {
     focusSelf();

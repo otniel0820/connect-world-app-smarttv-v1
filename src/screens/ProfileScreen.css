@@ -5,8 +5,10 @@
 .profile-header {
   display: flex;
   align-items: center;
-  gap: 24px;
   margin-bottom: 28px;
+}
+.profile-header > * + * {
+  margin-left: 24px;
 }
 
 .profile-avatar {
@@ -40,9 +42,15 @@
 
 .profile-cards {
   display: flex;
-  gap: 18px;
   margin-bottom: 36px;
   flex-wrap: wrap;
+}
+.profile-cards {
+  margin-right: -18px;
+}
+.profile-cards > .profile-card {
+  margin-right: 18px;
+  margin-bottom: 18px;
 }
 
 .profile-card {
@@ -54,8 +62,10 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   align-items: flex-start;
+}
+.profile-card > * + * {
+  margin-top: 10px;
 }
 .profile-card-label {
   font-size: 15px;

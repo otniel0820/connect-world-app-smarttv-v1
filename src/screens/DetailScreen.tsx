@@ -7,6 +7,7 @@ import {
   isFavorite,
   toggleFavorite,
   saveSeriesLastEpisode,
+  getSeriesLastEpisode,
 } from '@/storage/localStore';
 import { useBackHandler } from '@/tv/useBackHandler';
 import { episodeDurationLabel, type SeriesEpisode } from '@/types/models';
@@ -25,7 +26,11 @@ export function DetailScreen() {
     return true;
   }, []);
 
-  const { ref, focusKey } = useFocusable({ trackChildren: true, saveLastFocusedChild: true });
+  const { ref, focusKey } = useFocusable({
+    trackChildren: true,
+    saveLastFocusedChild: true,
+    isFocusBoundary: true,
+  });
 
   return (
     <FocusContext.Provider value={focusKey}>
@@ -102,7 +107,8 @@ function SeriesDetail({ id }: { id: string }) {
   const series = useSeries();
   const s = series.data?.find((x) => x.id === id);
   const episodes = useSeriesEpisodes(id);
-  const [season, setSeason] = useState<number | null>(null);
+  const saved = useMemo(() => getSeriesLastEpisode(id), [id]);
+  const [season, setSeason] = useState<number | null>(saved?.season ?? null);
 
   const seasons = useMemo(() => {
     const set = new Set<number>();
@@ -110,8 +116,19 @@ function SeriesDetail({ id }: { id: string }) {
     return [...set].sort((a, b) => a - b);
   }, [episodes.data]);
 
+  useEffect(() => {
+    if (season != null && seasons.length > 0 && !seasons.includes(season)) {
+      setSeason(null);
+    }
+  }, [season, seasons]);
+
   const activeSeason = season ?? seasons[0] ?? 1;
   const seasonEpisodes = (episodes.data ?? []).filter((e) => e.season === activeSeason);
+
+  const focusEpisodeId =
+    saved && activeSeason === saved.season && seasonEpisodes.some((e) => e.id === saved.episodeId)
+      ? saved.episodeId
+      : seasonEpisodes[0]?.id;
 
   if (series.isLoading) return <Spinner />;
   if (!s) return <div className="detail-missing">No se encontró la serie.</div>;
@@ -146,8 +163,8 @@ function SeriesDetail({ id }: { id: string }) {
           <div className="detail-missing">No hay episodios disponibles.</div>
         ) : (
           <div className="episode-list">
-            {seasonEpisodes.map((ep, idx) => (
-              <EpisodeRow key={ep.id} ep={ep} seriesId={id} autoFocus={idx === 0} />
+            {seasonEpisodes.map((ep) => (
+              <EpisodeRow key={ep.id} ep={ep} seriesId={id} autoFocus={ep.id === focusEpisodeId} />
             ))}
           </div>
         )}

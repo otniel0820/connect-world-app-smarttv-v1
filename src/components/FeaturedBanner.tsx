@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { Movie } from '@/types/models';
 import './FeaturedBanner.css';
 
-// Banner destacado (primera película con backdrop/poster). Solo visual.
 export function FeaturedBanner({ movie }: { movie: Movie | undefined }) {
   const [imgError, setImgError] = useState(false);
   if (!movie) return null;

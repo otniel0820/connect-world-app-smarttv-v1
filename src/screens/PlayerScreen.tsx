@@ -20,6 +20,13 @@ import './PlayerScreen.css';
 const SEEK_SECONDS = 10;
 const SAVE_INTERVAL_MS = 5000;
 const CONTROLS_TIMEOUT_MS = 3500;
+const SCRUB_COMMIT_MS = 700;
+
+function seekStep(streak: number, duration: number): number {
+  if (streak >= 12) return Math.max(60, duration * 0.05);
+  if (streak >= 5) return Math.max(30, duration * 0.02);
+  return SEEK_SECONDS;
+}
 
 function fmt(seconds: number): string {
   if (!isFinite(seconds) || seconds < 0) seconds = 0;
@@ -47,7 +54,13 @@ export function PlayerScreen() {
   const [showControls, setShowControls] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Persistir progreso (no para live).
+  const [scrubbing, setScrubbing] = useState(false);
+  const [scrubPos, setScrubPos] = useState(0);
+  const scrubActive = useRef(false);
+  const scrubPosRef = useRef(0);
+  const scrubStreak = useRef(0);
+  const scrubTimer = useRef<number | undefined>(undefined);
+
   const persist = useCallback(() => {
     const v = videoRef.current;
     if (!v || isLive) return;
@@ -67,7 +80,6 @@ export function PlayerScreen() {
     return true;
   }, [exit]);
 
-  // Cargar stream.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
@@ -78,8 +90,6 @@ export function PlayerScreen() {
     let cancelled = false;
 
     if (isHls) {
-      // Para HLS cargamos hls.js (navegadores + TVs con MSE) y usamos HLS nativo
-      // solo si el runtime lo soporta y hls.js no (Safari/iOS/algunas TVs).
       void import('hls.js')
         .then(({ default: Hls }) => {
           if (cancelled || !videoRef.current) return;
@@ -88,7 +98,6 @@ export function PlayerScreen() {
             const hls = new Hls({ maxBufferLength: 30, enableWorker: true });
             hlsRef.current = hls;
             hls.on(Hls.Events.ERROR, (_e, data) => {
-              // eslint-disable-next-line no-console
               console.error('[hls]', data.type, data.details, 'fatal=', data.fatal);
               if (data.fatal) setError('No se pudo reproducir el canal.');
             });
@@ -98,18 +107,16 @@ export function PlayerScreen() {
             hls.loadSource(url);
             hls.attachMedia(vid);
           } else if (vid.canPlayType('application/vnd.apple.mpegurl')) {
-            vid.src = url; // HLS nativo (TV / Safari)
+            vid.src = url;
           } else {
             setError('Este dispositivo no puede reproducir HLS.');
           }
         })
         .catch((e) => {
-          // eslint-disable-next-line no-console
           console.error('hls.js no se pudo cargar', e);
           setError('No se pudo cargar el reproductor HLS.');
         });
     } else {
-      // Archivos directos (mp4/mkv) vía pipeline nativo.
       v.src = url;
     }
 
@@ -146,14 +153,12 @@ export function PlayerScreen() {
     };
   }, [decodedId, isLive]);
 
-  // Autosave periódico.
   useEffect(() => {
     if (isLive) return;
     const t = window.setInterval(persist, SAVE_INTERVAL_MS);
     return () => clearInterval(t);
   }, [persist, isLive]);
 
-  // Ocultar controles tras inactividad.
   const bumpControls = useCallback(() => {
     setShowControls(true);
     if (controlsTimer.current) clearTimeout(controlsTimer.current);
@@ -174,34 +179,68 @@ export function PlayerScreen() {
     else v.pause();
   }, []);
 
-  const seek = useCallback((delta: number) => {
+  const commitScrub = useCallback(() => {
+    if (scrubTimer.current) {
+      clearTimeout(scrubTimer.current);
+      scrubTimer.current = undefined;
+    }
+    const v = videoRef.current;
+    if (v && scrubActive.current) {
+      v.currentTime = scrubPosRef.current;
+      persist();
+    }
+    scrubActive.current = false;
+    scrubStreak.current = 0;
+    setScrubbing(false);
+  }, [persist]);
+
+  const nudge = useCallback((dir: number) => {
     const v = videoRef.current;
     if (!v || isLive) return;
-    v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + delta));
-  }, [isLive]);
+    const dur = v.duration || 0;
+    if (!isFinite(dur) || dur <= 0) return;
+    const base = scrubActive.current ? scrubPosRef.current : v.currentTime;
+    scrubStreak.current += 1;
+    const step = seekStep(scrubStreak.current, dur);
+    const next = Math.max(0, Math.min(dur, base + dir * step));
+    scrubActive.current = true;
+    scrubPosRef.current = next;
+    setScrubPos(next);
+    setScrubbing(true);
+    if (scrubTimer.current) clearTimeout(scrubTimer.current);
+    scrubTimer.current = window.setTimeout(commitScrub, SCRUB_COMMIT_MS);
+  }, [isLive, commitScrub]);
 
-  // Teclas del control remoto.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const code = e.keyCode;
-      if (isBackKey(code)) return; // lo maneja useBackHandler
+      if (isBackKey(code)) return;
       bumpControls();
-      if (isPlayPauseKey(code) || isEnterKey(code) || code === KeyCodes.ARROW_DOWN) {
+      if (isPlayPauseKey(code) || isEnterKey(code)) {
+        e.preventDefault();
+        if (scrubActive.current) commitScrub();
+        else togglePlay();
+      } else if (code === KeyCodes.ARROW_DOWN) {
         e.preventDefault();
         togglePlay();
       } else if (isRewindKey(code)) {
         e.preventDefault();
-        seek(-SEEK_SECONDS);
+        nudge(-1);
       } else if (isFastForwardKey(code)) {
         e.preventDefault();
-        seek(SEEK_SECONDS);
+        nudge(1);
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [bumpControls, togglePlay, seek]);
+  }, [bumpControls, togglePlay, nudge, commitScrub]);
 
-  const pct = duration > 0 ? (position / duration) * 100 : 0;
+  useEffect(() => () => {
+    if (scrubTimer.current) clearTimeout(scrubTimer.current);
+  }, []);
+
+  const displayPos = scrubbing ? scrubPos : position;
+  const pct = duration > 0 ? (displayPos / duration) * 100 : 0;
 
   return (
     <div className="player" onMouseMove={bumpControls} onClick={togglePlay}>
@@ -231,9 +270,10 @@ export function PlayerScreen() {
           </button>
           {!isLive ? (
             <>
-              <span className="player-time">{fmt(position)}</span>
-              <div className="player-track">
+              <span className={`player-time ${scrubbing ? 'is-scrubbing' : ''}`}>{fmt(displayPos)}</span>
+              <div className={`player-track ${scrubbing ? 'is-scrubbing' : ''}`}>
                 <div className="player-track-fill" style={{ width: `${pct}%` }} />
+                <div className="player-track-handle" style={{ left: `${pct}%` }} />
               </div>
               <span className="player-time">{fmt(duration)}</span>
             </>
@@ -241,7 +281,11 @@ export function PlayerScreen() {
             <span className="player-live">EN VIVO</span>
           )}
         </div>
-        <div className="player-help">◄◄ / ►► retroceder o avanzar 10s · OK pausa · Atrás salir</div>
+        <div className="player-help">
+          {isLive
+            ? 'OK pausa · Atrás salir'
+            : '◄ ► buscar (mantené para ir más rápido) · OK confirma / pausa · Atrás salir'}
+        </div>
       </div>
     </div>
   );

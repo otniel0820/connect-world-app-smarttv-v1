@@ -1,6 +1,3 @@
-// Cliente Xtream Codes — portado 1:1 desde lib/services/xtream_service.dart.
-// Llama directamente a {server}/player_api.php del proveedor del usuario.
-// No hay backend propio.
 import type {
   Catalog,
   Channel,
@@ -20,7 +17,6 @@ const CONNECT_TIMEOUT_MS = 30_000;
 export const HOME_ROW_LIMIT = 20;
 export const CATALOG_PAGE_SIZE = 100;
 
-// ── fetch con timeout ──────────────────────────────────────────────────────────
 async function fetchJson(url: string, timeoutMs = CONNECT_TIMEOUT_MS): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -64,7 +60,6 @@ function toInt(v: unknown, fallback: number): number {
   return isNaN(n) ? fallback : n;
 }
 
-// ── Credenciales actuales (desde localStore) ────────────────────────────────────
 function creds() {
   return {
     server: getXtreamUrl() ?? '',
@@ -80,7 +75,6 @@ function baseParams(): Record<string, string> {
   return { username: c.username, password: c.password };
 }
 
-// ── Auth ─────────────────────────────────────────────────────────────────────
 export async function authenticate(
   serverUrl: string,
   username: string,
@@ -110,7 +104,6 @@ export async function authenticate(
   return { username, status, expiresAt };
 }
 
-// ── Categorías (id -> nombre) ───────────────────────────────────────────────────
 async function fetchCategories(action: string): Promise<Record<string, string>> {
   try {
     const data = await fetchJson(buildUrl(apiUrl(), { ...baseParams(), action }));
@@ -129,7 +122,6 @@ async function fetchCategories(action: string): Promise<Record<string, string>> 
   }
 }
 
-// ── Canales en vivo ─────────────────────────────────────────────────────────────
 export async function getLiveStreams(): Promise<Channel[]> {
   const [categories, data] = await Promise.all([
     fetchCategories('get_live_categories'),
@@ -152,7 +144,6 @@ export async function getLiveStreams(): Promise<Channel[]> {
     });
 }
 
-// ── Películas (VOD) ───────────────────────────────────────────────────────────
 export async function getVodStreams(): Promise<Movie[]> {
   const [categories, data] = await Promise.all([
     fetchCategories('get_vod_categories'),
@@ -176,7 +167,6 @@ export async function getVodStreams(): Promise<Movie[]> {
     });
 }
 
-// ── Series ─────────────────────────────────────────────────────────────────────
 export async function getSeriesList(): Promise<Series[]> {
   const [categories, data] = await Promise.all([
     fetchCategories('get_series_categories'),
@@ -206,7 +196,6 @@ export async function getSeriesList(): Promise<Series[]> {
     });
 }
 
-// ── Episodios de una serie ───────────────────────────────────────────────────
 export async function getSeriesEpisodes(seriesId: string): Promise<SeriesEpisode[]> {
   try {
     const data = await fetchJson(
@@ -244,8 +233,6 @@ export async function getSeriesEpisodes(seriesId: string): Promise<SeriesEpisode
   }
 }
 
-// ── Constructor de URL reproducible (sin red) ────────────────────────────────────
-// Espejo de buildStreamInfo() de la app Flutter.
 export function buildStreamInfo(encodedId: string): StreamInfo {
   const c = creds();
   const parts = encodedId.split(':');
@@ -270,12 +257,11 @@ export function buildStreamInfo(encodedId: string): StreamInfo {
       break;
     }
     default:
-      url = encodedId; // fallback: tratar como URL cruda
+      url = encodedId;
   }
   return { id: encodedId, url };
 }
 
-// ── EPG corto ─────────────────────────────────────────────────────────────────
 export async function getShortEpg(streamId: string, limit = 4): Promise<Record<string, unknown>[]> {
   try {
     const data = await fetchJson(
@@ -290,7 +276,6 @@ export async function getShortEpg(streamId: string, limit = 4): Promise<Record<s
   }
 }
 
-// ── Catálogo home (subset) ───────────────────────────────────────────────────
 export async function getHomeCatalog(limit = HOME_ROW_LIMIT): Promise<Catalog> {
   const [channels, movies, series] = await Promise.all([
     getLiveStreams(),

@@ -3,6 +3,7 @@ import { useChannels, useMovies, useSeries, movieToItem, seriesToItem, channelTo
 import { useDebounced } from '@/hooks/useDebounced';
 import { SearchBar } from '@/components/SearchBar';
 import { PosterGrid } from '@/components/PosterGrid';
+import { ScreenFocusBoundary } from '@/components/ScreenFocusBoundary';
 import './SearchScreen.css';
 
 export function SearchScreen() {
@@ -29,7 +30,11 @@ export function SearchScreen() {
   const total = movieResults.length + seriesResults.length + channelResults.length;
 
   return (
-    <div className="search-screen">
+    <ScreenFocusBoundary
+      focusKey="SEARCH_SCREEN"
+      className="search-screen"
+      directions={['left', 'right', 'down']}
+    >
       <div className="search-top">
         <SearchBar value={query} onChange={setQuery} focusKey="SEARCH_INPUT" autoFocus />
       </div>
@@ -55,6 +60,6 @@ export function SearchScreen() {
           <PosterGrid items={channelResults} groupKey="SEARCH_CHANNELS" variant="channel" />
         </section>
       )}
-    </div>
+    </ScreenFocusBoundary>
   );
 }

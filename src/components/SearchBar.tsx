@@ -14,8 +14,13 @@ export function SearchBar({ value, onChange, placeholder = 'Buscar…', focusKey
   const inputRef = useRef<HTMLInputElement>(null);
   const { ref, focused, focusSelf } = useFocusable({
     focusKey,
-    onEnterPress: () => inputRef.current?.focus(),
+    onEnterPress: () => {
+      const active = document.activeElement as HTMLElement | null;
+      if (active && active !== inputRef.current) active.blur?.();
+      inputRef.current?.focus();
+    },
     onFocus: () => ref.current?.scrollIntoView({ block: 'nearest' }),
+    onBlur: () => inputRef.current?.blur(),
   });
 
   useEffect(() => {

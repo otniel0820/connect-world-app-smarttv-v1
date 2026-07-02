@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { CATALOG_PAGE_SIZE } from '@/api/xtreamApi';
+import { getCatalogState, setCatalogState } from '@/data/catalogUiState';
 import { buildGenreOptions, normalizeGenreKey } from '@/data/genres';
 import { useDebounced } from '@/hooks/useDebounced';
 import type { ContentItem } from '@/types/models';
@@ -8,6 +10,7 @@ import { SearchBar } from '@/components/SearchBar';
 import { GenreChips } from '@/components/GenreChips';
 import { PosterGrid } from '@/components/PosterGrid';
 import { Spinner } from '@/components/Spinner';
+import { ScreenFocusBoundary } from '@/components/ScreenFocusBoundary';
 import './CatalogScreen.css';
 
 interface Props<T> {
@@ -20,8 +23,6 @@ interface Props<T> {
   variant?: 'poster' | 'channel';
 }
 
-// Catálogo client-side: búsqueda con debounce + filtro por género + paginación.
-// Equivale a MoviesCatalogNotifier / SeriesCatalogNotifier de Flutter.
 export function CatalogScreen<T>({
   title,
   keyPrefix,
@@ -31,10 +32,14 @@ export function CatalogScreen<T>({
   getTitle,
   variant = 'poster',
 }: Props<T>) {
-  const [search, setSearch] = useState('');
-  const [genre, setGenre] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState(() => getCatalogState(keyPrefix).search);
+  const [genre, setGenre] = useState<string | null>(() => getCatalogState(keyPrefix).genre);
+  const [page, setPage] = useState(() => getCatalogState(keyPrefix).page);
   const debouncedSearch = useDebounced(search, 300);
+
+  useEffect(() => {
+    setCatalogState(keyPrefix, { genre, search, page });
+  }, [keyPrefix, genre, search, page]);
 
   const all = query.data ?? [];
 
@@ -53,13 +58,32 @@ export function CatalogScreen<T>({
   const items = visible.map(toItem);
   const hasMore = filtered.length > visible.length;
 
+  const ready = !query.isLoading && !query.isError;
+  const didFocus = useRef(false);
+  useEffect(() => {
+    if (!ready || didFocus.current) return;
+    didFocus.current = true;
+    const saved = getCatalogState(keyPrefix);
+    const restoreCard =
+      saved.focusedKey && items.some((it) => `${keyPrefix}_GRID_${it.id}` === saved.focusedKey);
+    if (restoreCard) {
+      setFocus(saved.focusedKey!);
+    } else {
+      setFocus(items.length > 0 ? `${keyPrefix}_GRID` : `${keyPrefix}_GENRES`);
+    }
+  }, [ready, keyPrefix, items]);
+
   if (query.isLoading) return <Spinner />;
   if (query.isError) {
     return <div className="catalog-error">No se pudo cargar el catálogo.</div>;
   }
 
   return (
-    <div className="catalog">
+    <ScreenFocusBoundary
+      focusKey={`${keyPrefix}_SCREEN`}
+      className="catalog"
+      directions={['left', 'right', 'down']}
+    >
       <div className="catalog-header">
         <h1 className="catalog-title">{title}</h1>
         <SearchBar
@@ -87,7 +111,10 @@ export function CatalogScreen<T>({
         variant={variant}
         hasMore={hasMore}
         onLoadMore={() => setPage((p) => p + 1)}
+        onItemFocus={(id) =>
+          setCatalogState(keyPrefix, { focusedKey: `${keyPrefix}_GRID_${id}` })
+        }
       />
-    </div>
+    </ScreenFocusBoundary>
   );
 }

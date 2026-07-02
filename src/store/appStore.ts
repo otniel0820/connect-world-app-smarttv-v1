@@ -1,15 +1,13 @@
-// Estado global de la app (auth + modo demo + invalidación de caché).
-// Equivale a authNotifierProvider + demoModeProvider + providerVersionProvider de Flutter.
 import { create } from 'zustand';
 import { authenticate } from '@/api/xtreamApi';
 import * as store from '@/storage/localStore';
+import { clearCatalogState } from '@/data/catalogUiState';
 
 interface AppState {
   authenticated: boolean;
   isDemo: boolean;
   username: string | null;
   expiresAt: string | null;
-  // Se incrementa en login/logout para invalidar todas las queries de catálogo.
   catalogVersion: number;
 
   login: (serverUrl: string, username: string, password: string) => Promise<void>;
@@ -21,7 +19,6 @@ interface AppState {
 function normalizeServerUrl(url: string): string {
   let u = url.trim();
   if (!/^https?:\/\//i.test(u)) u = `http://${u}`;
-  // quitar barra final
   return u.replace(/\/+$/, '');
 }
 
@@ -60,6 +57,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   logout: () => {
     store.clearAll();
+    clearCatalogState();
     set((s) => ({
       authenticated: false,
       isDemo: false,

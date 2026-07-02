@@ -12,8 +12,6 @@ interface Props {
   trailing?: ReactNode;
 }
 
-// Campo de texto navegable por D-pad. Al pulsar Enter, da foco nativo al <input>
-// para que aparezca el teclado en pantalla del TV.
 export function FocusTextField({
   value,
   onChange,
@@ -26,8 +24,13 @@ export function FocusTextField({
   const inputRef = useRef<HTMLInputElement>(null);
   const { ref, focused } = useFocusable({
     focusKey,
-    onEnterPress: () => inputRef.current?.focus(),
+    onEnterPress: () => {
+      const active = document.activeElement as HTMLElement | null;
+      if (active && active !== inputRef.current) active.blur?.();
+      inputRef.current?.focus();
+    },
     onFocus: () => ref.current?.scrollIntoView({ block: 'nearest' }),
+    onBlur: () => inputRef.current?.blur(),
   });
 
   return (

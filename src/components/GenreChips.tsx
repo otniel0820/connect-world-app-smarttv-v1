@@ -4,7 +4,7 @@ import './GenreChips.css';
 
 interface Props {
   genres: GenreOption[];
-  selected: string | null; // clave normalizada seleccionada
+  selected: string | null;
   onSelect: (genreKey: string | null) => void;
   groupKey: string;
 }
@@ -41,6 +41,8 @@ export function GenreChips({ genres, selected, onSelect, groupKey }: Props) {
     focusKey: groupKey,
     trackChildren: true,
     saveLastFocusedChild: true,
+    isFocusBoundary: true,
+    focusBoundaryDirections: ['left', 'right'],
   });
 
   return (

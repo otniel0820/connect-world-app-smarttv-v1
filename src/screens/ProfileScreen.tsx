@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-navigation';
+import { FocusContext, useFocusable, setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import { useAppStore } from '@/store/appStore';
 import {
   useChannels,
@@ -26,7 +26,33 @@ import type { ContentItem } from '@/types/models';
 import { FocusButton } from '@/components/FocusButton';
 import { PosterGrid } from '@/components/PosterGrid';
 import { ParentalPinModal } from '@/components/ParentalPinModal';
+import { ScreenFocusBoundary } from '@/components/ScreenFocusBoundary';
 import './ProfileScreen.css';
+
+function FocusGroup({
+  focusKey,
+  className,
+  children,
+}: {
+  focusKey: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { ref, focusKey: fk } = useFocusable({
+    focusKey,
+    trackChildren: true,
+    saveLastFocusedChild: true,
+    isFocusBoundary: true,
+    focusBoundaryDirections: ['left', 'right'],
+  });
+  return (
+    <FocusContext.Provider value={fk}>
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    </FocusContext.Provider>
+  );
+}
 
 export function ProfileScreen() {
   const navigate = useNavigate();
@@ -40,9 +66,13 @@ export function ProfileScreen() {
   const [pinModal, setPinModal] = useState<null | 'create' | 'verify'>(null);
   const [parentalOn, setParentalOn] = useState(getHideAdultContent());
 
-  const { ref, focusKey } = useFocusable({ trackChildren: true, saveLastFocusedChild: true });
+  const didFocus = useRef(false);
+  useEffect(() => {
+    if (didFocus.current) return;
+    didFocus.current = true;
+    setFocus('PROFILE_ACTIONS');
+  }, []);
 
-  // Resolver favoritos contra el catálogo.
   const favItems = useMemo<ContentItem[]>(() => {
     const ids = new Set(getFavoriteIds());
     const out: ContentItem[] = [];
@@ -65,10 +95,8 @@ export function ProfileScreen() {
 
   function toggleParental() {
     if (parentalOn) {
-      // desactivar: verificar PIN
       setPinModal('verify');
     } else {
-      // activar: crear PIN
       setPinModal('create');
     }
   }
@@ -92,8 +120,12 @@ export function ProfileScreen() {
   }
 
   return (
-    <FocusContext.Provider value={focusKey}>
-      <div className="profile" ref={ref}>
+    <>
+      <ScreenFocusBoundary
+        focusKey="PROFILE_SCREEN"
+        className="profile"
+        directions={['left', 'right', 'down']}
+      >
         <div className="profile-header">
           <div className="profile-avatar">{username.charAt(0).toUpperCase()}</div>
           <div>
@@ -103,7 +135,7 @@ export function ProfileScreen() {
           </div>
         </div>
 
-        <div className="profile-cards">
+        <FocusGroup focusKey="PROFILE_ACTIONS" className="profile-cards">
           <div className="profile-card">
             <div className="profile-card-label">Suscripción</div>
             <div className={`profile-badge ${expired ? 'is-expired' : 'is-active'}`}>
@@ -115,7 +147,7 @@ export function ProfileScreen() {
           <div className="profile-card">
             <div className="profile-card-label">Control parental</div>
             <div className="profile-card-sub">{parentalOn ? 'Activado' : 'Desactivado'}</div>
-            <FocusButton variant="secondary" onPress={toggleParental}>
+            <FocusButton variant="secondary" onPress={toggleParental} focusKey="PROFILE_PARENTAL">
               {parentalOn ? 'Desactivar' : 'Activar'}
             </FocusButton>
           </div>
@@ -124,7 +156,7 @@ export function ProfileScreen() {
             <div className="profile-card-label">Sesión</div>
             <FocusButton onPress={handleLogout}>Cerrar sesión</FocusButton>
           </div>
-        </div>
+        </FocusGroup>
 
         {cwItems.length > 0 && (
           <section className="profile-section">
@@ -141,7 +173,7 @@ export function ProfileScreen() {
             emptyLabel="Todavía no agregaste favoritos."
           />
         </section>
-      </div>
+      </ScreenFocusBoundary>
 
       {pinModal && (
         <ParentalPinModal
@@ -151,6 +183,6 @@ export function ProfileScreen() {
           onCancel={() => setPinModal(null)}
         />
       )}
-    </FocusContext.Provider>
+    </>
   );
 }

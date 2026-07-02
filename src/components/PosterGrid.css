@@ -12,8 +12,6 @@
 
 .poster-grid .card {
   width: 100%;
-  /* Evita el "blowout" de CSS grid: sin esto, la columna 1fr se estira al ancho
-     natural de la imagen (min-width: auto por defecto). */
   min-width: 0;
 }
 .poster-grid .card-thumb {

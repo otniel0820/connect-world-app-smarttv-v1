@@ -36,7 +36,13 @@ function NavItem({ tab, active }: { tab: NavTab; active: boolean }) {
 
 export function Navbar() {
   const location = useLocation();
-  const { ref, focusKey } = useFocusable({ trackChildren: true, focusKey: 'NAVBAR' });
+  const { ref, focusKey } = useFocusable({
+    trackChildren: true,
+    saveLastFocusedChild: true,
+    focusKey: 'NAVBAR',
+    isFocusBoundary: true,
+    focusBoundaryDirections: ['up', 'left', 'right'],
+  });
 
   return (
     <FocusContext.Provider value={focusKey}>

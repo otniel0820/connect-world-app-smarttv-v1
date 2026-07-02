@@ -1,17 +1,16 @@
 .chips {
   display: flex;
   align-items: center;
-  gap: 10px;
   overflow-x: auto;
   overflow-y: hidden;
-  /* padding vertical para que el glow de foco no se recorte; scroll-padding para
-     que el chip enfocado no quede pegado al borde al navegar con el D-pad. */
   padding: 10px 4px 14px;
   scroll-padding-inline: 60px;
-  /* Desvanecido en el borde derecho: en vez de un corte duro, indica que hay más
-     géneros al desplazarse (carrusel). */
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 80px), transparent 100%);
   mask-image: linear-gradient(to right, #000 calc(100% - 80px), transparent 100%);
+}
+
+.chips > * + * {
+  margin-left: 10px;
 }
 
 .chip {

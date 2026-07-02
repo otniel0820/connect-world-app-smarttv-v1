@@ -7,7 +7,7 @@ import { getExpiresAt } from '@/storage/localStore';
 export function SubscriptionExpiredScreen() {
   const navigate = useNavigate();
   const logout = useAppStore((s) => s.logout);
-  const { ref, focusKey } = useFocusable({ trackChildren: true });
+  const { ref, focusKey } = useFocusable({ trackChildren: true, isFocusBoundary: true });
 
   const exp = getExpiresAt();
   const expLabel = exp ? new Date(exp).toLocaleDateString() : null;

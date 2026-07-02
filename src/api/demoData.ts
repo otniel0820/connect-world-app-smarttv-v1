@@ -1,7 +1,3 @@
-// Datos demo — usados al entrar con "Ver demo" (sin credenciales reales).
-// A diferencia del resto del catálogo, los IDs son URLs COMPLETAS de streams
-// públicos de prueba: buildStreamInfo() las trata como URL cruda (caso default),
-// así el contenido reproduce de verdad (útil para la revisión de las tiendas).
 import type { Channel, Movie, Series, SeriesEpisode } from '@/types/models';
 
 const VID = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample';
@@ -30,7 +26,6 @@ export const demoSeries: Series[] = [
   { id: 'demo-series-2', title: 'Serie Demo: Clásicos', posterUrl: `${IMG}/BigBuckBunny.jpg`, genre: 'Animación', releaseYear: '2010', rating: 8.0, seasons: 2 },
 ];
 
-// Episodios demo locales (en demo no se llama a la API).
 export const demoEpisodes: Record<string, SeriesEpisode[]> = {
   'demo-series-1': [
     { id: `${VID}/ForBiggerMeltdowns.mp4`, title: 'Meltdowns', season: 1, episode: 1, coverUrl: `${IMG}/ForBiggerMeltdowns.jpg`, durationSecs: 60 },

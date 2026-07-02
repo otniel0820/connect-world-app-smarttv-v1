@@ -13,6 +13,7 @@ import { DetailScreen } from '@/screens/DetailScreen';
 import { PlayerScreen } from '@/screens/PlayerScreen';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { AppShell } from '@/components/AppShell';
+import { ExitConfirmModal } from '@/components/ExitConfirmModal';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const authenticated = useAppStore((s) => s.authenticated);
@@ -20,7 +21,6 @@ function RequireAuth({ children }: { children: ReactNode }) {
   const location = useLocation();
 
   if (!authenticated) return <Navigate to="/login" replace />;
-  // Suscripción vencida solo aplica a cuentas reales (no demo).
   if (!isDemo && isSubscriptionExpired()) {
     return <Navigate to="/subscription-expired" replace />;
   }
@@ -33,6 +33,7 @@ export function App() {
   return (
     <>
       <div className="app-bg" />
+      {authenticated && <ExitConfirmModal />}
       <Routes>
         <Route
           path="/login"
@@ -46,7 +47,6 @@ export function App() {
         <Route path="/live" element={<RequireAuth><LiveTvScreen /></RequireAuth>} />
         <Route path="/search" element={<RequireAuth><SearchScreen /></RequireAuth>} />
 
-        {/* Detalle y reproductor van a pantalla completa (sin AppShell/navbar). */}
         <Route path="/detail/:kind/:id" element={<DetailGuard />} />
         <Route path="/player/:streamId" element={<PlayerGuard />} />
         <Route path="/profile" element={<RequireAuth><ProfileScreen /></RequireAuth>} />
@@ -57,7 +57,6 @@ export function App() {
   );
 }
 
-// Detalle y player no usan AppShell (sin navbar), pero requieren sesión.
 function DetailGuard() {
   const authenticated = useAppStore((s) => s.authenticated);
   if (!authenticated) return <Navigate to="/login" replace />;

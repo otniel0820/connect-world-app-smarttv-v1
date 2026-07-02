@@ -1,12 +1,6 @@
-// Modelos de datos — portados 1:1 desde los modelos Freezed de la app Flutter.
-// IDs codificados:
-//   live:{stream_id}        -> /live/{user}/{pass}/{id}.m3u8
-//   vod:{stream_id}:{ext}   -> /movie/{user}/{pass}/{id}.{ext}
-//   ep:{stream_id}:{ext}    -> /series/{user}/{pass}/{id}.{ext}
-//   series: {series_id}     (id numérico Xtream, sin prefijo)
 
 export interface Channel {
-  id: string; // live:{stream_id}
+  id: string;
   name: string;
   logoUrl?: string;
   groupTitle?: string;
@@ -14,7 +8,7 @@ export interface Channel {
 }
 
 export interface Movie {
-  id: string; // vod:{stream_id}:{ext}
+  id: string;
   title: string;
   posterUrl?: string;
   backdropUrl?: string;
@@ -26,7 +20,7 @@ export interface Movie {
 }
 
 export interface Series {
-  id: string; // {series_id}
+  id: string;
   title: string;
   posterUrl?: string;
   backdropUrl?: string;
@@ -38,7 +32,7 @@ export interface Series {
 }
 
 export interface SeriesEpisode {
-  id: string; // ep:{stream_id}:{ext}
+  id: string;
   title: string;
   season: number;
   episode: number;
@@ -67,7 +61,6 @@ export interface XtreamAccount {
 
 export type ContentKind = 'movie' | 'series' | 'channel';
 
-// Item unificado para tarjetas/filas/grids de la UI.
 export interface ContentItem {
   id: string;
   title: string;
