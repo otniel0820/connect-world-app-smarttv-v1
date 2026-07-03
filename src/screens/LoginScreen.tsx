@@ -4,6 +4,12 @@ import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-naviga
 import { useAppStore } from '@/store/appStore';
 import { FocusTextField } from '@/components/FocusTextField';
 import { FocusButton } from '@/components/FocusButton';
+import {
+  getRememberedLogin,
+  getRememberFlag,
+  saveRememberedLogin,
+  clearRememberedLogin,
+} from '@/storage/localStore';
 import logo from '@/assets/logo.jpg';
 import './LoginScreen.css';
 
@@ -12,9 +18,11 @@ export function LoginScreen() {
   const login = useAppStore((s) => s.login);
   const loginDemo = useAppStore((s) => s.loginDemo);
 
-  const [url, setUrl] = useState('');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const remembered = getRememberedLogin();
+  const [url, setUrl] = useState(remembered?.url ?? '');
+  const [username, setUsername] = useState(remembered?.username ?? '');
+  const [password, setPassword] = useState(remembered?.password ?? '');
+  const [remember, setRemember] = useState(getRememberFlag());
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -34,6 +42,8 @@ export function LoginScreen() {
     setLoading(true);
     try {
       await login(url, username, password);
+      if (remember) saveRememberedLogin(url, username, password);
+      else clearRememberedLogin();
       navigate('/', { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error al iniciar sesión.');
@@ -86,6 +96,16 @@ export function LoginScreen() {
               {showPass ? 'Ocultar' : 'Mostrar'}
             </FocusButton>
           </div>
+
+          <FocusButton
+            variant="secondary"
+            onPress={() => setRemember((v) => !v)}
+            focusKey="LOGIN_REMEMBER"
+            className="login-remember"
+          >
+            <span className="login-remember-box">{remember ? '☑' : '☐'}</span>
+            Recordar mis datos
+          </FocusButton>
 
           {error && <div className="login-error">{error}</div>}
 

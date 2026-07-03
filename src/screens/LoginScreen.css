@@ -60,6 +60,19 @@
   padding: 0 18px;
 }
 
+.login-remember {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  padding: 8px 16px;
+}
+.login-remember-box {
+  font-size: 22px;
+  line-height: 1;
+}
+
 .login-error {
   color: var(--error);
   font-size: 16px;

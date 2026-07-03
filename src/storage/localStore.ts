@@ -145,3 +145,34 @@ export function clearAll(): void {
   Object.values(StorageKeys).forEach((k) => localStorage.removeItem(k));
   localStorage.removeItem(SERIES_PROGRESS_KEY);
 }
+
+// --- "Recordar mis datos" en el login ---
+// Se guarda aparte (NO se borra en clearAll/logout) para poder precargar los campos.
+const REMEMBER_FLAG_KEY = 'login_remember';
+const REMEMBERED_LOGIN_KEY = 'login_saved';
+
+interface RememberedLogin {
+  url: string;
+  username: string;
+  password: string;
+}
+
+export function getRememberFlag(): boolean {
+  // Activo por defecto salvo que el usuario lo haya desactivado explícitamente.
+  return localStorage.getItem(REMEMBER_FLAG_KEY) !== '0';
+}
+
+export function getRememberedLogin(): RememberedLogin | null {
+  if (!getRememberFlag()) return null;
+  return readJson<RememberedLogin | null>(REMEMBERED_LOGIN_KEY, null);
+}
+
+export function saveRememberedLogin(url: string, username: string, password: string): void {
+  localStorage.setItem(REMEMBER_FLAG_KEY, '1');
+  writeJson(REMEMBERED_LOGIN_KEY, { url, username, password });
+}
+
+export function clearRememberedLogin(): void {
+  localStorage.setItem(REMEMBER_FLAG_KEY, '0');
+  localStorage.removeItem(REMEMBERED_LOGIN_KEY);
+}
